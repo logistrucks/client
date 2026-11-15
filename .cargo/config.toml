@@ -1,0 +1,4 @@
+# CRT liée statiquement : la DLL et l'installeur ne dépendent pas des
+# redistribuables Visual C++, absents de certaines machines et de Proton.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

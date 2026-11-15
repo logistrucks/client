@@ -1,0 +1,20 @@
+[package]
+name = "logistrucks-plugin"
+description = "Plugin de télémétrie Logistrucks pour Euro Truck Simulator 2"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+# Nom du fichier livré : logistrucks.dll, liblogistrucks.so, liblogistrucks.dylib.
+name = "logistrucks"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+logistrucks-sdk-sys.workspace = true
+
+[lints]
+workspace = true

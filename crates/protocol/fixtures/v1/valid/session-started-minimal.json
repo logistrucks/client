@@ -1,0 +1,24 @@
+{
+  "protocol_version": 1,
+  "plugin_version": "0.1.0",
+  "game_id": "eut2",
+  "game_version": "1.18",
+  "sdk_version": "1.1",
+  "sent_at": 1794749400050,
+  "events": [
+    {
+      "id": "01a1df14-1e01-7768-8054-efbb3d612e70",
+      "seq": 1,
+      "session_id": "01a1df14-1e00-76d7-8c00-ee5562275676",
+      "occurred_at": 1794744000001,
+      "game_time": null,
+      "profile": null,
+      "type": "session.started",
+      "payload": {
+        "game_id": "eut2",
+        "game_version": "1.18",
+        "sdk_version": "1.1"
+      }
+    }
+  ]
+}

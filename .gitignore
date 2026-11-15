@@ -1,0 +1,8 @@
+/target/
+/dist/
+# Le SDK SCS reste local tant que sa licence n'est pas vérifiée (spike S3).
+/sdk/
+.DS_Store
+.idea/
+.vscode/
+*.swp

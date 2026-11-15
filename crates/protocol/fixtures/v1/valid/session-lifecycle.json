@@ -1,0 +1,39 @@
+{
+  "protocol_version": 1,
+  "plugin_version": "0.1.0",
+  "game_id": "eut2",
+  "game_version": "1.18",
+  "sdk_version": "1.1",
+  "sent_at": 1794749400050,
+  "events": [
+    {
+      "id": "01a1df14-1e01-7768-8054-efbb3d612e70",
+      "seq": 1,
+      "session_id": "01a1df14-1e00-76d7-8c00-ee5562275676",
+      "occurred_at": 1794744000001,
+      "game_time": null,
+      "profile": null,
+      "type": "session.started",
+      "payload": {
+        "game_id": "eut2",
+        "game_version": "1.18",
+        "sdk_version": "1.1",
+        "game_build": "1.57.1.4s",
+        "mods": [
+          "promods-def-v285",
+          "promods-map-v285"
+        ]
+      }
+    },
+    {
+      "id": "01a1df66-83c0-7f46-83d4-859a9ed0907b",
+      "seq": 2,
+      "session_id": "01a1df14-1e00-76d7-8c00-ee5562275676",
+      "occurred_at": 1794749400000,
+      "game_time": 81234,
+      "profile": null,
+      "type": "session.ended",
+      "payload": {}
+    }
+  ]
+}

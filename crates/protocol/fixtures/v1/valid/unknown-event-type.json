@@ -1,0 +1,22 @@
+{
+  "protocol_version": 1,
+  "plugin_version": "0.1.0",
+  "game_id": "eut2",
+  "game_version": "1.18",
+  "sdk_version": "1.1",
+  "sent_at": 1794749400050,
+  "events": [
+    {
+      "id": "01a1df66-83f2-74ee-87f4-4b4ef7248b3b",
+      "seq": 3,
+      "session_id": "01a1df14-1e00-76d7-8c00-ee5562275676",
+      "occurred_at": 1794749400050,
+      "game_time": 81234,
+      "profile": null,
+      "type": "player.horn_used",
+      "payload": {
+        "duration_ms": 800
+      }
+    }
+  ]
+}

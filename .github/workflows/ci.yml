@@ -1,0 +1,94 @@
+# Le workflow reste mince : toute la logique vit dans scripts/ci/, ce qui permet
+# de la rejouer en local et de changer de forge sans réécriture (ADR 0005).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quality:
+    name: Lint et tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/ci/setup-rust.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: scripts/ci/lint.sh
+      - run: scripts/ci/test.sh
+
+  deny:
+    name: Audit des dépendances
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/ci/setup-rust.sh
+      - run: scripts/ci/deny.sh
+
+  build:
+    name: Compilation ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: windows
+            os: windows-2025
+            targets: x86_64-pc-windows-msvc
+          # Ubuntu 22.04 : glibc plus ancienne, donc un .so compatible avec
+          # davantage de distributions.
+          - name: linux
+            os: ubuntu-22.04
+            targets: x86_64-unknown-linux-gnu
+          - name: macos
+            os: macos-15
+            targets: x86_64-apple-darwin aarch64-apple-darwin
+    env:
+      TARGETS: ${{ matrix.targets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          read -ra targets <<< "$TARGETS"
+          scripts/ci/setup-rust.sh "${targets[@]}"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.name }}
+      - run: |
+          read -ra targets <<< "$TARGETS"
+          for target in "${targets[@]}"; do
+            scripts/ci/build.sh "$target"
+          done
+      - if: runner.os == 'macOS'
+        run: scripts/ci/macos-universal.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logistrucks-${{ matrix.name }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14

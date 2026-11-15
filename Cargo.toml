@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/logistrucks/client"
+homepage = "https://logistrucks.app"
+publish = false
+
+[workspace.dependencies]
+logistrucks-protocol = { path = "crates/protocol" }
+logistrucks-sdk-sys = { path = "crates/sdk-sys" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.18", features = ["serde", "v7"] }
+
+[workspace.lints.rust]
+missing_docs = "warn"
+unreachable_pub = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+expect_used = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "deny"
+unwrap_used = "warn"
+
+[profile.release]
+# Le plugin vit dans le processus du jeu : une panique doit pouvoir être
+# rattrapée à la frontière FFI (catch_unwind) au lieu d'arrêter le jeu.
+panic = "unwind"
+codegen-units = 1
+lto = "thin"

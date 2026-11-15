@@ -1,0 +1,6 @@
+# Version figée pour des compilations reproductibles, en local comme en CI.
+# On la relève volontairement, dans une PR dédiée (chore(toolchain): …).
+[toolchain]
+channel = "1.97.0"
+components = ["clippy", "rustfmt"]
+profile = "minimal"
